@@ -281,14 +281,25 @@ if game.get("ending"):
         )
 
     signature = ending.get("signature_technique", {})
+    ranking = ending.get("signature_ranking", {})
     if signature:
         st.markdown(f"### 🥋 {game['player_name']} 融會貫通出的獨門功法")
+        ranking_html = ""
+        if ranking:
+            ranking_html = (
+                "<br><br>"
+                f"<b>{html.escape(ranking.get('board_name','功法總榜'))}：</b>"
+                f"第 {int(ranking.get('rank', 0))} 名 / 共 {int(ranking.get('total', 0))} 門<br>"
+                f"<b>江湖評級：</b>{html.escape(ranking.get('tier',''))}<br>"
+                f"<small>{html.escape(ranking.get('reason',''))}</small>"
+            )
         st.markdown(
             '<div class="gain-card">'
             f"<b>{html.escape(signature.get('name',''))}</b><br>"
             f"{html.escape(signature.get('description',''))}<br><br>"
             f"<b>獨門功能：</b>{html.escape(signature.get('function',''))}<br><br>"
             f"<b>施展代價：</b>{html.escape(signature.get('cost',''))}"
+            f"{ranking_html}"
             "</div>",
             unsafe_allow_html=True,
         )

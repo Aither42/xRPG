@@ -8,6 +8,7 @@ import re
 from .db import connect
 from .technique_aftermath_v51 import build_technique_aftermath, combo_aftermath_choices
 from .signature_v51 import make_signature, make_unique_epilogue
+from .signature_rank_v55 import rank_signature
 from .npc_cast_v54 import (
     CAST,
     NPC_BY_ROLE,
@@ -1409,6 +1410,7 @@ def finish(state):
         )
 
     signature = make_signature_technique(state, selected)
+    signature_ranking = rank_signature(state, signature, rows)
 
     tech_summary = ""
     if state["technique_use_count"]:
@@ -1428,6 +1430,7 @@ def finish(state):
         "secret_title": state["secret_title"],
         "achievements": make_achievements(state, selected),
         "signature_technique": signature,
+        "signature_ranking": signature_ranking,
         "epilogue": make_epilogue(state, signature, selected),
         "npc_arc_epilogues": npc_arc_epilogues(state),
     }
